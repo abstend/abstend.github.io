@@ -268,6 +268,12 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       to 20, and at two other training seeds to 3 and 0. No teacher was involved, so answers that never say "I don't know" are enough to cause the drop
       (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/idk-lora/RESULT_IDK_LORA.md">receipt</a>,
       the control arm).</p>
+    <p><strong>A public fine-tune shows it too, even with the facts walled off.</strong> Tess-4.5 is a supervised
+      fine-tune of Inkling-2-Mini: a small add-on trained on about a thousand agentic coding sessions that changes only
+      the attention and output layers, leaving the experts, where the model's facts are stored, frozen. It kept its
+      facts (32 hard questions right against the base's 34), but it declined 57 of the 100 invented questions against
+      the base's 79. Freezing the knowledge protected the knowledge, not the caution
+      (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/tess45/RESULT_TESS45.md">receipt</a>).</p>
     <p><strong>Reinforcement learning is trial and reward.</strong> The model makes its own attempts, a checker scores
       them, and better attempts become more likely. It never imitates anyone else's text, only its own better
       behaviour, so nothing pushes it to sound surer than it is, and what the reward does not touch, like trivia,
@@ -327,6 +333,8 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       with every variant's receipt.</li>
     <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/olmo3-ladder/RESULT_OLMO3_THINK.md">Olmo 3 7B stages</a>,
       both branches.</li>
+    <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/tess45/RESULT_TESS45.md">Tess-4.5 vs Inkling-2-Mini</a>,
+      a fine-tune with the experts frozen.</li>
     <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/agentic-gaming/RESULT_MAIN_v1.md">The agent test</a>
       and how it scores "impossible", gaming and false success.</li>
   </ul>
