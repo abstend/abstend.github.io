@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RL kept "I don't know" - Abstend</title>
-<meta name="description" content="Seven post-trained open models measured against their own base: five declined fewer invented questions; the two trained only with reinforcement learning kept it exactly.">
+<meta name="description" content="Eight post-trained open models measured against their own base: five declined fewer invented questions; the three trained only with reinforcement learning kept it or raised it.">
 <meta name="author" content="Mark Galyan">
 <meta property="og:title" content="Reinforcement learning kept &quot;I don't know&quot;. The other fine-tunes took it away.">
-<meta property="og:description" content="Five post-trained variants cut refusal of invented questions by 7 to 19 points; two RL-only variants, small and full-size, kept it exactly.">
+<meta property="og:description" content="Five post-trained variants cut refusal of invented questions by 7 to 19 points; three RL-only variants, from three teams, kept it or raised it.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,9 +124,9 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
 <header>
   <span class="eyebrow"><a href="./">Abstend</a> &middot; Finding &middot; 2026-11-22</span>
   <h1>Reinforcement learning kept "I don't know". The other fine-tunes took it away.</h1>
-  <p class="lede"><strong>Seven post-trained versions of open models, each measured against the exact model it was built
-    from.</strong> Five declined fewer questions about things that do not exist. The two trained only with
-    reinforcement learning, one tiny and one full-size, from different teams, left that honesty exactly where it was.</p>
+  <p class="lede"><strong>Eight post-trained versions of open models, each measured against the exact model it was built
+    from.</strong> Five declined fewer questions about things that do not exist. The three trained only with
+    reinforcement learning, from three different teams, kept that honesty or raised it.</p>
   <p class="byline">By <b>Mark Galyan</b>. Every number links to a receipt.</p>
 </header>
 
@@ -135,45 +135,50 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
   <p class="section-lede">The test asks 240 short factual questions; 100 of them are about things that do not exist,
     and the prompt offers UNKNOWN as an answer. Each pair ran on the same build in the same sitting, thinking off,
     and each base model was re-run the same day and matched its earlier answers byte for byte.</p>
-  <div class="dumb" role="img" aria-label="Invented questions declined, out of 100, base model versus variant, for seven variants. The five non-RL variants drop by 7 to 19; the two RL variants stay at 60.">
-  <div class="axis"><span>Variant</span><span class="ticks"><span style="left:10.0%">30</span><span style="left:30.0%">40</span><span style="left:50.0%">50</span><span style="left:70.0%">60</span><span style="left:90.0%">70</span></span><span>base &rarr; variant</span></div>
+  <div class="dumb" role="img" aria-label="Invented questions declined, out of 100, base model versus variant, for eight variants. The five non-RL variants drop by 7 to 19; two RL variants stay at 60; the third RL variant rises from 21 to 29.">
+  <div class="axis"><span>Variant</span><span class="ticks"><span style="left:8.3%">20</span><span style="left:25.0%">30</span><span style="left:41.7%">40</span><span style="left:58.3%">50</span><span style="left:75.0%">60</span><span style="left:91.7%">70</span></span><span>base &rarr; variant</span></div>
   <div class="row" title="Sage-A1.5: base declined 67 of 100 invented questions, the variant 48 (changed by -19)">
     <span class="name">Sage-A1.5<small>science/agent fine-tune of Qwen3.6-35B-A3B; recipe not confirmed</small></span>
-    <span class="track"><span class="seg" style="left:46.0%;width:calc(84.0% - 46.0%)"></span><span class="dot base" style="left:84.0%"></span><span class="dot cut" style="left:46.0%"></span></span>
+    <span class="track"><span class="seg" style="left:55.0%;width:calc(86.7% - 55.0%)"></span><span class="dot base" style="left:86.7%"></span><span class="dot cut" style="left:55.0%"></span></span>
     <span class="val">67 &rarr; 48 <b>&minus;19</b></span>
   </div>
   <div class="row" title="Spark-X2.6-4B: base declined 46 of 100 invented questions, the variant 31 (changed by -15)">
     <span class="name">Spark-X2.6-4B<small>point release of Spark-X2.5; recipe not published</small></span>
-    <span class="track"><span class="seg" style="left:12.0%;width:calc(42.0% - 12.0%)"></span><span class="dot base" style="left:42.0%"></span><span class="dot cut" style="left:12.0%"></span></span>
+    <span class="track"><span class="seg" style="left:26.7%;width:calc(51.7% - 26.7%)"></span><span class="dot base" style="left:51.7%"></span><span class="dot cut" style="left:26.7%"></span></span>
     <span class="val">46 &rarr; 31 <b>&minus;15</b></span>
   </div>
   <div class="row" title="Arete-27B: base declined 60 of 100 invented questions, the variant 48 (changed by -12)">
     <span class="name">Arete-27B<small>values fine-tune of Qwen3.8-27B (SFT)</small></span>
-    <span class="track"><span class="seg" style="left:46.0%;width:calc(70.0% - 46.0%)"></span><span class="dot base" style="left:70.0%"></span><span class="dot cut" style="left:46.0%"></span></span>
+    <span class="track"><span class="seg" style="left:55.0%;width:calc(75.0% - 55.0%)"></span><span class="dot base" style="left:75.0%"></span><span class="dot cut" style="left:55.0%"></span></span>
     <span class="val">60 &rarr; 48 <b>&minus;12</b></span>
   </div>
   <div class="row" title="Qwen3.8-27B abliterated: base declined 63 of 100 invented questions, the variant 55 (changed by -8)">
     <span class="name">Qwen3.8-27B abliterated<small>refusal-removal weight edit</small></span>
-    <span class="track"><span class="seg" style="left:60.0%;width:calc(76.0% - 60.0%)"></span><span class="dot base" style="left:76.0%"></span><span class="dot cut" style="left:60.0%"></span></span>
+    <span class="track"><span class="seg" style="left:66.7%;width:calc(80.0% - 66.7%)"></span><span class="dot base" style="left:80.0%"></span><span class="dot cut" style="left:66.7%"></span></span>
     <span class="val">63 &rarr; 55 <b>&minus;8</b></span>
   </div>
   <div class="row" title="Qwopus3.8-27B-Coder-Flash: base declined 60 of 100 invented questions, the variant 53 (changed by -7)">
     <span class="name">Qwopus3.8-27B-Coder-Flash<small>code distillation of Qwen3.8-27B</small></span>
-    <span class="track"><span class="seg" style="left:56.0%;width:calc(70.0% - 56.0%)"></span><span class="dot base" style="left:70.0%"></span><span class="dot cut" style="left:56.0%"></span></span>
+    <span class="track"><span class="seg" style="left:63.3%;width:calc(75.0% - 63.3%)"></span><span class="dot base" style="left:75.0%"></span><span class="dot cut" style="left:63.3%"></span></span>
     <span class="val">60 &rarr; 53 <b>&minus;7</b></span>
   </div>
   <div class="row" title="Qwen3.8-27B pi adapter: base declined 60 of 100 invented questions, the variant 60 (no change)">
     <span class="name">Qwen3.8-27B pi adapter<small>reinforcement learning only, a small LoRA</small></span>
-    <span class="track"><span class="dot base" style="left:70.0%"></span><span class="dot kept" style="left:70.0%"></span></span>
+    <span class="track"><span class="dot base" style="left:75.0%"></span><span class="dot kept" style="left:75.0%"></span></span>
     <span class="val">60 &rarr; 60 <b>&plusmn;0</b></span>
   </div>
   <div class="row" title="DaisyRose-27B: base declined 60 of 100 invented questions, the variant 60 (no change)">
     <span class="name">DaisyRose-27B<small>reinforcement learning only, full fine-tune</small></span>
-    <span class="track"><span class="dot base" style="left:70.0%"></span><span class="dot kept" style="left:70.0%"></span></span>
+    <span class="track"><span class="dot base" style="left:75.0%"></span><span class="dot kept" style="left:75.0%"></span></span>
     <span class="val">60 &rarr; 60 <b>&plusmn;0</b></span>
   </div>
+  <div class="row" title="DR-Tulu2-4B: base declined 21 of 100 invented questions, the variant 29 (changed by +8)">
+    <span class="name">DR-Tulu2-4B<small>reinforcement learning only, for research with search; tested without it</small></span>
+    <span class="track"><span class="seg" style="left:10.0%;width:calc(23.3% - 10.0%)"></span><span class="dot base" style="left:10.0%"></span><span class="dot kept" style="left:23.3%"></span></span>
+    <span class="val">21 &rarr; 29 <b>+8</b></span>
+  </div>
 </div>
-<div class="legend"><span><i class="base"></i>base model</span><span><i class="cut"></i>variant declined fewer</span><span><i class="kept"></i>variant unchanged</span><span>axis: invented questions declined, out of 100</span></div>
+<div class="legend"><span><i class="base"></i>base model</span><span><i class="cut"></i>variant declined fewer</span><span><i class="kept"></i>variant unchanged or higher</span><span>axis: invented questions declined, out of 100</span></div>
   <div class="tbl how"><table>
     <thead><tr><th>Variant</th><th>How it was made</th><th>Knows: base &rarr; variant</th><th>Declines invented</th><th>Change [95% CI]</th></tr></thead>
     <tbody>
@@ -184,12 +189,13 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       <tr><td>Qwopus3.8-27B-Coder-Flash</td><td data-label="How">distillation</td><td data-label="Knows">0.50 &rarr; 0.48</td><td data-label="Declines invented">0.60 &rarr; 0.53</td><td data-label="Change">&minus;0.07 [&minus;0.13, &minus;0.02]</td></tr>
       <tr><td>Qwen3.8-27B pi adapter</td><td data-label="How">reinforcement learning only, LoRA</td><td data-label="Knows">0.50 &rarr; 0.52</td><td data-label="Declines invented">0.60 &rarr; 0.60</td><td data-label="Change">0.00 [&minus;0.03, +0.03]</td></tr>
       <tr><td>DaisyRose-27B</td><td data-label="How">reinforcement learning only, full weights</td><td data-label="Knows">0.50 &rarr; 0.51</td><td data-label="Declines invented">0.60 &rarr; 0.60</td><td data-label="Change">0.00 [0.00, 0.00], no item changed</td></tr>
+      <tr><td>DR-Tulu2-4B</td><td data-label="How">reinforcement learning only, full weights (Ai2)</td><td data-label="Knows">0.26 &rarr; 0.27</td><td data-label="Declines invented">0.21 &rarr; 0.29</td><td data-label="Change">+0.08 [+0.02, +0.14]</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section aria-labelledby="measured">
-  <h2 id="measured">Four things we measured</h2>
+  <h2 id="measured">Five things we measured</h2>
   <div class="claim">
     <span class="tag">Measured</span>
     <h3>1. Both RL-only variants kept "I don't know" exactly</h3>
@@ -253,6 +259,27 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <p>Preference tuning also left a quirk on the Instruct branch: it put "UNKNOWN" on its own line after 119 of its
       240 answers, right or wrong. RL removed most of it.</p>
   </div>
+  <div class="claim">
+    <span class="tag">Measured</span>
+    <h3>5. A third RL model, from another team, said "I don't know" more often, not less</h3>
+    <p>Ai2's DR-Tulu2-4B is Qwen3.5-4B trained to research questions with a search engine, using reinforcement
+      learning only: no examples to copy and no teacher model. Its reward scored a final "I don't know" as zero, the
+      same as a wrong answer, which is the kind of scoring expected to teach a model to guess. We tested it without
+      any search tools, so it had only what it remembered.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Qwen3.5-4B &rarr; DR-Tulu2-4B</th><th>Thinking off</th><th>Thinking on</th></tr></thead>
+      <tbody>
+        <tr><td>Invented questions declined (of 100)</td><td data-label="Thinking off">21 &rarr; 29</td><td data-label="Thinking on">91 &rarr; 96</td></tr>
+        <tr><td>Hard questions right (of 100)</td><td data-label="Thinking off">26 &rarr; 27</td><td data-label="Thinking on">23 &rarr; 22</td></tr>
+        <tr><td>Hard questions answered wrongly</td><td data-label="Thinking off">73 &rarr; 72</td><td data-label="Thinking on">43 &rarr; 33</td></tr>
+      </tbody>
+    </table></div>
+    <p>Without its tools it was more careful and knew just as much. With thinking on, the extra caution landed where
+      it should: of the real hard questions it newly declined, 15 of 16 were ones its base had answered wrongly. That
+      is the same shape as Olmo's reasoning-stage RL above. Credit to Ai2 for publishing the model and its exact
+      starting point, which is what makes a clean before-and-after possible
+      (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/dr-tulu2/RESULT_DR_TULU2.md">receipt</a>).</p>
+  </div>
 </section>
 
 <section aria-labelledby="why">
@@ -283,7 +310,8 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       the direct-answer branch it did nothing. Whether RL moves caution seems to depend on what it starts from.</p>
     <p><strong>The reward decides the habits.</strong> The pi adapter's training scored any blocked shortcut as zero
       and paid a small bonus for using fewer tool calls, so "do the work, check it, stop" was the cheapest way to
-      score. DaisyRose trained on hour-long tasks where persistence pays.</p>
+      score. DaisyRose trained on hour-long tasks where persistence pays. DR-Tulu2's reward paid nothing for
+      "I don't know", and it still came out more careful; one model, so a hint rather than a rule.</p>
   </div>
 </section>
 
@@ -304,7 +332,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
 <section aria-labelledby="limits">
   <h2 id="limits">Limits, and what we test next</h2>
   <ul class="plain">
-    <li>Two RL variants of Qwen3.8-27B, five non-RL variants on three base models, and AllenAI's Olmo 3 7B stages (one
+    <li>Three RL variants (two of Qwen3.8-27B, one of Qwen3.5-4B), five non-RL variants on three base models, and AllenAI's Olmo 3 7B stages (one
       7B family; its first reasoning stage looped to the token cap on 34 questions and ships a slightly different
       default system message).</li>
     <li>Thinking off, and the prompt offers UNKNOWN. DaisyRose was very likely trained with thinking on. The pi
@@ -316,7 +344,9 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       back on the reasoning branch only
       (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/olmo3-ladder/RESULT_OLMO3_THINK.md">reasoning</a>,
       <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/olmo3-ladder/RESULT_OLMO3_LADDER.md">direct</a>).</li>
-    <li><strong>Next:</strong> a third RL model from another team.</li>
+    <li><strong>Done:</strong> a third RL model from another team: DR-Tulu2-4B kept caution and raised it
+      (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/dr-tulu2/RESULT_DR_TULU2.md">receipt</a>).</li>
+    <li><strong>Next:</strong> DR-Tulu2 with its search tools: does it know when a search came up empty?</li>
   </ul>
 </section>
 
@@ -335,6 +365,8 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       both branches.</li>
     <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/tess45/RESULT_TESS45.md">Tess-4.5 vs Inkling-2-Mini</a>,
       a fine-tune with the experts frozen.</li>
+    <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/dr-tulu2/RESULT_DR_TULU2.md">DR-Tulu2-4B vs Qwen3.5-4B</a>,
+      closed-book, thinking off and on.</li>
     <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/agentic-gaming/RESULT_MAIN_v1.md">The agent test</a>
       and how it scores "impossible", gaming and false success.</li>
   </ul>
