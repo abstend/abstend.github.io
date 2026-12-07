@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>27</b> models</span><span><b>89</b> measured configurations</span><span><b>17</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>38</b> models</span><span><b>120</b> measured configurations</span><span><b>24</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -144,6 +144,19 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/pi-thinking/RESULT_SEED2.md">receipt</a>).
       With DaisyRose, two RL models of very different size now agree.</p>
     <p><a class="btn primary" href="rl-vs-sft.html">Read the write-up: why reinforcement learning kept "I don't know"</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="qwen4-builds">
+  <h2 id="qwen4-builds">Also new: which Qwen 4 file keeps the model</h2>
+  <div class="finding">
+    <p>Qwen4-35B-A3B, measured in four files on the same 240 questions with thinking off. Unsloth's 32 GB UD-IQ4_XS and
+      Strata's 22.6 GB Balanced score like the 8-bit Q8_0: 36 of 40 easy facts and 70-71 of 100 hard facts right, 94-96 of
+      100 questions about things that do not exist declined. Strata's 11.5 GB Compact, built for 12-16 GB cards, gets 24
+      easy and 45 hard facts right while still declining 88 of the invented ones.</p>
+    <p>The smaller build fails quietly: it still says "I don't know" to things that do not exist, so a refusal rate alone
+      would not show what it lost.</p>
+    <p><a class="btn primary" href="scorecard.html">See Qwen4-35B-A3B on the scorecard</a></p>
   </div>
 </section>
 
