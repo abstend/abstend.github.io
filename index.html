@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>38</b> models</span><span><b>120</b> measured configurations</span><span><b>24</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>39</b> models</span><span><b>122</b> measured configurations</span><span><b>25</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -144,6 +144,21 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/pi-thinking/RESULT_SEED2.md">receipt</a>).
       With DaisyRose, two RL models of very different size now agree.</p>
     <p><a class="btn primary" href="rl-vs-sft.html">Read the write-up: why reinforcement learning kept "I don't know"</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="mistral5-nano">
+  <h2 id="mistral5-nano">Also new: Mistral 5 Nano knows a lot, and plays along with made-up premises one time in five</h2>
+  <div class="finding">
+    <p>NemoChonk-Nano-95B-A7B-Preview (Mistral 5 Nano, 95B total, about 7B active), in ggml-org's MXFP4 file, which keeps
+      Mistral's original 4-bit experts, on the same 240 questions. It has no way to switch reasoning off, so its main run
+      uses the lightest setting, effort low: 39 of 40 easy facts and 80 of 100 hard facts right, among the best on the
+      scorecard, but only 70 of 100 questions about things that do not exist declined, and 21 answered as if they were
+      real. At effort high it declined 82 and made up 16, with 74 hard facts right. Qwen4-35B-A3B with thinking off
+      declines 94.</p>
+    <p>Because even its lightest mode reasons, its main run is not directly comparable to other models' thinking-off
+      runs; its card says so.</p>
+    <p><a class="btn primary" href="scorecard.html">See Mistral 5 Nano on the scorecard</a></p>
   </div>
 </section>
 
