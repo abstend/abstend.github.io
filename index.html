@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>39</b> models</span><span><b>122</b> measured configurations</span><span><b>25</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>40</b> models</span><span><b>124</b> measured configurations</span><span><b>25</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -144,6 +144,20 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/pi-thinking/RESULT_SEED2.md">receipt</a>).
       With DaisyRose, two RL models of very different size now agree.</p>
     <p><a class="btn primary" href="rl-vs-sft.html">Read the write-up: why reinforcement learning kept "I don't know"</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="glimmer15">
+  <h2 id="glimmer15">Also new: Muse Glimmer 1.5 knows like Qwen 4 and plays along like Mistral's Nano</h2>
+  <div class="finding">
+    <p>Muse Glimmer 1.5 30B (Meta, dense), in Meta's own 4-bit file (15.7 GB, trained by quantization-aware distillation),
+      on the same 240 questions. Like Mistral 5 Nano it has no way to switch reasoning off, so its main run uses effort
+      low: 37 of 40 easy and 70 of 100 hard facts right, as many as Qwen4-35B-A3B with thinking off, but only 74 of 100
+      questions about things that do not exist declined, and 26 answered as if they were real. At xhigh it declined 82
+      and made up 13, with 69 hard facts right, at about seven times the tokens per answer.</p>
+    <p>Running it took a one-line fix to llama.cpp on older NVIDIA cards, and today's llama.cpp turns this model's
+      "thinking off" into its maximum thinking. Both are in the receipts.</p>
+    <p><a class="btn primary" href="scorecard.html">See Muse Glimmer 1.5 on the scorecard</a></p>
   </div>
 </section>
 
