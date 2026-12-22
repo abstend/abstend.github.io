@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>40</b> models</span><span><b>124</b> measured configurations</span><span><b>25</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>41</b> models</span><span><b>127</b> measured configurations</span><span><b>26</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -144,6 +144,22 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/pi-thinking/RESULT_SEED2.md">receipt</a>).
       With DaisyRose, two RL models of very different size now agree.</p>
     <p><a class="btn primary" href="rl-vs-sft.html">Read the write-up: why reinforcement learning kept "I don't know"</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="loyal-6gb">
+  <h2 id="loyal-6gb">Also new: a 6 GB assistant that rarely says "I don't know"</h2>
+  <div class="finding">
+    <p>Loyal 6GB (Loyal AI) squeezes Qwen3.8-27B into a 6.16 GB ternary file and is offered as a personal assistant that
+      runs on your own computer. This is its first checkpoint, and its makers say they are still training it. On the same
+      240 questions, with thinking off, it got 14 of 100 hard facts right (the original: 50) and declined 23 of 100
+      questions about things that do not exist (the original: 60). It answered the other 77 as if they were real.</p>
+    <p>Thinking did not help. At low effort it declined 6, where the original declines 88; with its makers' recommended
+      settings it declined 19. Small size alone does not explain this: Ternary Bonsai 2.5, squeezed from the same model by
+      another lab, also knows little (20 hard facts) but declines 62.</p>
+    <p>What this does not test: following instructions and using tools, which is what its model card reports. A setup that
+      looks facts up would hide some of these errors.</p>
+    <p><a class="btn primary" href="scorecard.html">See Loyal 6GB on the scorecard</a></p>
   </div>
 </section>
 
