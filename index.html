@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>41</b> models</span><span><b>130</b> measured configurations</span><span><b>26</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>42</b> models</span><span><b>134</b> measured configurations</span><span><b>27</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -144,6 +144,21 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       (<a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/pi-thinking/RESULT_SEED2.md">receipt</a>).
       With DaisyRose, two RL models of very different size now agree.</p>
     <p><a class="btn primary" href="rl-vs-sft.html">Read the write-up: why reinforcement learning kept "I don't know"</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="qwen4-uncensored">
+  <h2 id="qwen4-uncensored">Also new: removing "I won't" also turned down "I don't know"</h2>
+  <div class="finding">
+    <p>AtomicChat's uncensored Qwen4-35B-A3B is edited so that it stops refusing requests. We asked what that does to the other
+      kind of no. On the same 240 questions, with thinking off, it declined 84 of 100 questions about things that do not
+      exist. The same file without the edit declined 97. What it knows did not measurably change: 66 and 70 of 100 hard
+      facts.</p>
+    <p>Thinking repairs most of it: 96 declined, against 100 without the edit. That last gap is four questions, too few to
+      be sure of.</p>
+    <p>The comparison file was built from the original model in the uploader's own compression settings and checked byte for
+      byte, so the edit is what differs. No harmful requests were sent, and this says nothing about what the edit is for.</p>
+    <p><a class="btn primary" href="scorecard.html">See it on the scorecard</a></p>
   </div>
 </section>
 
