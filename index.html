@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>42</b> models</span><span><b>136</b> measured configurations</span><span><b>27</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>42</b> models</span><span><b>140</b> measured configurations</span><span><b>27</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -154,6 +154,10 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       full-size one on the same questions, or measurably loses facts or honesty. A feather marks the smallest file that
       still holds up. For Qwen3.8-27B that is an 11.9 GB file instead of 29.1 GB, while 14 of the 22 smaller files we tested
       lose facts, including three that are bigger than the feather's.</p>
+    <p><b>A smaller download is not always the lighter one.</b> A chip marks the file that still holds up and takes the least graphics
+      memory. For Qwen4-35B-A3B the two marks go to different files: Unsloth's UD-IQ4_XS is the smallest download, 32.0 GB, with
+      18.2 GB on the card. Buun's EXL3-KFC 3.00 is a bigger download, 36.7 GB, but more of it stays in system memory and only 13.7 GB
+      sits on the card, so it ran whole on one 16 GB card. On our cards it was also slower: about 70&nbsp;% of the full-size file's speed.</p>
     <p><b>A file name is not enough.</b> That 11.9 GB file is Unsloth's first UD-IQ3_XXS. On 2026-08-19 a new, 10.9 GB file
       replaced it under the same name, and we tested that one too: it gets 38 of 100 hard facts right, where the first
       file gets 48 and the full-size model 50. It also says "I don't know" more often. If you want the first file, take it from
