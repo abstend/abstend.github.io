@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>42</b> models</span><span><b>134</b> measured configurations</span><span><b>27</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>42</b> models</span><span><b>135</b> measured configurations</span><span><b>27</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -152,8 +152,12 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
   <div class="finding">
     <p>Where we tested several files of one model, each smaller file now carries a mark: whether it still behaves like the
       full-size one on the same questions, or measurably loses facts or honesty. A feather marks the smallest file that
-      still holds up. For Qwen3.8-27B that is an 11.9 GB file instead of 29.1 GB, while 13 of the 21 smaller files we tested
+      still holds up. For Qwen3.8-27B that is an 11.9 GB file instead of 29.1 GB, while 14 of the 22 smaller files we tested
       lose facts, including three that are bigger than the feather's.</p>
+    <p><b>A file name is not enough.</b> That 11.9 GB file is Unsloth's UD-IQ3_XXS from August. In November a new, 10.9 GB
+      file replaced it under the same name, and we tested that one too: it gets 38 of 100 hard facts right, where the
+      August file gets 48 and the full-size model 50. It also says "I don't know" more often. If you want the August file, take it from
+      <a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f9758630/Qwen3.8-27B-UD-IQ3_XXS.gguf">its old revision</a>.</p>
     <p>There is no mark for the top score. Among good files the highest number is mostly luck. "No measurable loss" is not a
       promise either: with about 100 questions per group, a small loss can go unseen.</p>
     <p><a class="btn primary" href="scorecard.html">See the marks under "Other setups"</a></p>
