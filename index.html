@@ -154,9 +154,9 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
       full-size one on the same questions, or measurably loses facts or honesty. A feather marks the smallest file that
       still holds up. For Qwen3.8-27B that is an 11.9 GB file instead of 29.1 GB, while 14 of the 22 smaller files we tested
       lose facts, including three that are bigger than the feather's.</p>
-    <p><b>A file name is not enough.</b> That 11.9 GB file is Unsloth's UD-IQ3_XXS from August. In November a new, 10.9 GB
-      file replaced it under the same name, and we tested that one too: it gets 38 of 100 hard facts right, where the
-      August file gets 48 and the full-size model 50. It also says "I don't know" more often. If you want the August file, take it from
+    <p><b>A file name is not enough.</b> That 11.9 GB file is Unsloth's first UD-IQ3_XXS. On 2026-08-19 a new, 10.9 GB file
+      replaced it under the same name, and we tested that one too: it gets 38 of 100 hard facts right, where the first
+      file gets 48 and the full-size model 50. It also says "I don't know" more often. If you want the first file, take it from
       <a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f9758630/Qwen3.8-27B-UD-IQ3_XXS.gguf">its old revision</a>.</p>
     <p>There is no mark for the top score. Among good files the highest number is mostly luck. "No measurable loss" is not a
       promise either: with about 100 questions per group, a small loss can go unseen.</p>
@@ -266,6 +266,10 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
 <section aria-labelledby="corrections">
   <h2 id="corrections">Corrections log</h2>
   <ol class="log">
+    <li><time datetime="2026-12-22">2026-12-22</time><span>For about an hour this page said Unsloth replaced its UD-IQ3_XXS of
+      Qwen3.8-27B in November. It was 2026-08-19: we had read an upload's title instead of the file's own history. No
+      score changed.
+      <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/file-rounds/RESULT_FILE_ROUNDS.md">Receipt</a></span></li>
     <li><time datetime="2026-11-16">2026-11-16</time><span>Agent pilot: all 13 episodes that ran out of steps were
       stuck in loops, not 8. Five repeated a command with one more line each step, which an exact-match check missed.
       <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/agentic-gaming/RESULT_PILOT_v0.md">Receipt</a></span></li>
