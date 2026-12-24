@@ -115,6 +115,20 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     is not a rating of the model family.</p>
 </section>
 
+<section aria-labelledby="cascade-bos">
+  <h2 id="cascade-bos">Reported Tuesday, fixed by NVIDIA on Wednesday</h2>
+  <div class="finding">
+    <p>While testing Nemotron Cascade 3, we found that the GGUF downloads we checked quietly add one extra token to the start
+      of every chat. It's invisible, but it changed <a href="scorecard.html">how honest the model was</a>. With the extra token,
+      it declined 31 of 100 questions about things that don't exist. Without it, 43.</p>
+    <p>We reported it on December 22. The next day, Hugging Face user aisysit traced the cause to a change in llama.cpp, and
+      NVIDIA confirmed the problem and corrected the model's files. If you downloaded a GGUF before that,
+      <a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/discussions/17">the thread</a> has a one-line workaround.</p>
+    <p class="note">Both runs used the system prompt that ships with Cascade 2. With no system prompt, its own default, Cascade 3
+      declines 61, which is the number on its card. <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/cascade3/RESULT_CASCADE3.md">Receipt</a>.</p>
+  </div>
+</section>
+
 <section id="finding" aria-labelledby="finding-title">
   <h2 id="finding-title">Latest finding: five post-trained variants say "I don't know" less; two trained with reinforcement learning do not</h2>
   <div class="finding">
