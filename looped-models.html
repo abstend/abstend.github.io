@@ -7,7 +7,7 @@
 <meta name="description" content="Looped transformers reuse some layers several times per token. We measured two, and turned one model's loop count like a dial: more depth moved caution, not knowledge.">
 <meta name="author" content="Mark Galyan">
 <meta property="og:title" content="Looped models think more per weight. They don't know more.">
-<meta property="og:description" content="SenseNova-Loop-9B at 1, 2 and 3 loops, Inkling-2-Mini against Qwen3.8-27B: the loop count works like a caution dial, and reasoning is still the bigger lever.">
+<meta property="og:description" content="SenseNova-Loop-9B at 1, 2 and 3 loops, Inkling-2-Mini against Qwen3.8-27B: NVIDIA's Dory 2.0 at 1 to 4: extra loops move caution, not knowledge, and reasoning is still the bigger lever.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,11 +108,12 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
 <main class="wrap">
 
 <header>
-  <span class="eyebrow"><a href="./">Abstend</a> &middot; Finding &middot; 2026-11-25</span>
+  <span class="eyebrow"><a href="./">Abstend</a> &middot; Finding &middot; 2026-11-25, updated 2026-12-24</span>
   <h1>Looped models think more per weight. They don't know more.</h1>
   <p class="lede"><strong>Three looped models launched within a month.</strong> A looped model runs some of its layers more
     than once per token, with the same weights, so it does more computation without storing more. We measured two of them
-    on our factual test, and turned one model's loop count like a dial. Extra depth moved caution, not knowledge.</p>
+    on our factual test, and turned one model's loop count like a dial. A month later we did the same with NVIDIA's Dory 2.0, which was
+    trained for one to four loops. Extra depth moved caution, not knowledge.</p>
   <p class="byline">By <b>Mark Galyan</b>. Every number links to a receipt.</p>
 </header>
 
@@ -186,16 +187,51 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
   </div>
 </section>
 
+<section aria-labelledby="dory">
+  <h2 id="dory">4. Dory 2.0: a model trained for every loop count</h2>
+  <div class="claim">
+    <span class="tag">Measured 2026-12-24</span>
+    <p>SenseNova was trained at two loops only, so one and three were settings it had never seen. NVIDIA's Dory 2.0 (4B) was trained
+      for one to four, chosen when the model loads. That makes it the fairer test. Thinking off, the same 240 questions, on one RX 9070 XT:</p>
+    <div class="legend"><span><i class="decl"></i>invented questions declined (of 100)</span><span><i class="fact"></i>hard facts right (of 100)</span></div>
+<div class="bars" role="img" aria-label="Invented questions declined and hard facts right, out of 100, at 1, 2, 3 and 4 loops: 59 and 17, 57 and 19, 50 and 18, 50 and 19.">
+  <div class="grp"><span class="lbl">1 loop<small>53.1 tok/s</small></span><div class="pair"><div class="bar"><div class="fill decl" style="width:59%"></div><span class="num">59 declined</span></div><div class="bar"><div class="fill fact" style="width:17%"></div><span class="num">17 right</span></div></div></div>
+  <div class="grp"><span class="lbl">2 loops<small>recommended &middot; 36.6 tok/s</small></span><div class="pair"><div class="bar"><div class="fill decl" style="width:57%"></div><span class="num">57 declined</span></div><div class="bar"><div class="fill fact" style="width:19%"></div><span class="num">19 right</span></div></div></div>
+  <div class="grp"><span class="lbl">3 loops<small>27.9 tok/s</small></span><div class="pair"><div class="bar"><div class="fill decl" style="width:50%"></div><span class="num">50 declined</span></div><div class="bar"><div class="fill fact" style="width:18%"></div><span class="num">18 right</span></div></div></div>
+  <div class="grp"><span class="lbl">4 loops<small>the file's default &middot; 22.6 tok/s</small></span><div class="pair"><div class="bar"><div class="fill decl" style="width:50%"></div><span class="num">50 declined</span></div><div class="bar"><div class="fill fact" style="width:19%"></div><span class="num">19 right</span></div></div></div>
+</div>
+    <p>No facts gained: four loops against one is +2 (between -2 and +6). Three and four loops declined 7 fewer invented questions than
+      two, just past what luck explains. With thinking on, it declined 92 to 95 at every loop count and still knew no more. Loops did shorten the
+      thinking, by 18 % at two loops and 29 % at four, but each token took longer, so the wait grew.
+      <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/dory2/RESULT_DORY2.md">Receipt</a>.</p>
+    <h3>Can a loop do the thinking without writing it down?</h3>
+    <p>We gave Dory small puzzles and let it reply with nothing but the final number or name.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Puzzles solved</th><th>1 loop</th><th>2 loops</th><th>3 loops</th><th>4 loops</th><th>1 loop, writing allowed</th></tr></thead>
+      <tbody>
+        <tr><td>Follow one pointer among ten names</td><td data-label="1 loop">17 / 50</td><td data-label="2 loops">46 / 50</td><td data-label="3 loops">50 / 50</td><td data-label="4 loops">49 / 50</td><td data-label="1 loop, writing allowed">12 / 12</td></tr>
+        <tr><td>Two small sums in a row</td><td data-label="1 loop">18 / 50</td><td data-label="2 loops">43 / 50</td><td data-label="3 loops">48 / 50</td><td data-label="4 loops">48 / 50</td><td data-label="1 loop, writing allowed">12 / 12</td></tr>
+        <tr><td>Three to eight steps, both kinds</td><td data-label="1 loop">15 / 400</td><td data-label="2 loops">27 / 400</td><td data-label="3 loops">32 / 400</td><td data-label="4 loops">36 / 400</td><td data-label="1 loop, writing allowed">96 / 96</td></tr>
+      </tbody>
+    </table></div>
+    <p>The second loop does work that leaves nothing on the page: about one step. Further loops added almost nothing. Asked to follow two or three
+      pointers, it mostly stopped after the first, even at four loops. Allowed to write its thinking down, the same model at one loop solved
+      every puzzle it was given. We had predicted that loops would help most on the longer puzzles; they did not.
+      <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/dory2/puzzles/RESULT_PUZZLES.md">Receipt</a>.</p>
+  </div>
+</section>
+
 <section aria-labelledby="adds">
   <h2 id="adds">What it adds up to</h2>
   <div class="claim theory">
     <span class="tag">Reading</span>
     <p><strong>Loops buy computation, not stored facts.</strong> Facts live in the weights; reading the same weights twice
-      does not add any. Both looped models know less than comparable ordinary models, and GLM-5.4's own published
+      does not add any. SenseNova and Inkling know less than comparable ordinary models, Dory gained none from its extra loops, and GLM-5.4's own published
       comparison of a looped and an unlooped 30B model (<a href="https://z.ai/blog/glm-5.4">their blog</a>) gained most on math and science reasoning (+11 and +9 points) and
       little on the knowledge-heavy MMLU-Pro (+3).</p>
-    <p><strong>The loop count can work like a caution dial,</strong> moving "I don't know" without spending extra words. On
-      the one model we could turn, that caution was not free: it also cost facts.</p>
+    <p><strong>The loop count can move caution, but not in one direction.</strong> A third loop made SenseNova say "I don't know" more
+      often. In NVIDIA's Dory 2.0, which was trained for one to four loops, the third and fourth made it say so less, and with thinking on, the
+      count made no difference. In neither model did extra loops past the second add facts.</p>
     <p><strong>Reasoning is still the bigger lever.</strong> About 200 tokens of thinking moved Qwen3.8-27B from 59 to
       88 invented questions declined, at almost no cost in facts.</p>
   </div>
@@ -211,14 +247,17 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <li>SenseNova support was still an open pull request; one of its commits reuses the first pass's cache on the second
       pass, unlike SenseTime's code, and changed 209 of 240 answers.</li>
     <li>Extra passes cost speed on bandwidth-limited cards: each pass re-reads those layers' weights.</li>
+    <li>Dory's file is set to four loops; NVIDIA recommends starting at two. In llama.cpp: <code>--override-kv dory2.num_loops=int:2</code>. On AMD cards its
+      llama.cpp branch runs one step on the processor until <a href="https://github.com/ggml-org/llama.cpp/pull/32765">a one-name fix</a>, reported by vethoi, is in.</li>
   </ul>
 </section>
 
 <section aria-labelledby="limits">
   <h2 id="limits">Limits</h2>
   <ul class="plain">
-    <li>Two looped models, one test of short factual English questions, greedy decoding.</li>
+    <li>Three looped models, one test of short factual English questions, greedy decoding (Dory's thinking runs were sampled as NVIDIA recommends).</li>
     <li>SenseNova was trained at 2 loops, so 1 and 3 are outside what it learned.</li>
+    <li>Dory is a 4B model and the puzzles are toys: they say nothing about what a large looped model can do in silence.</li>
     <li>Inkling's lowest setting and Qwen's "brief thinking" are not the same instruction.</li>
   </ul>
 </section>
@@ -226,6 +265,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
 <section aria-labelledby="receipts">
   <h2 id="receipts">Receipts</h2>
   <ul class="plain">
+    <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/dory2/RESULT_DORY2.md">Dory 2.0 at one to four loops</a>, and <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/dory2/puzzles/RESULT_PUZZLES.md">the puzzles without written thinking</a>.</li>
     <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/sensenova-loop/loopcount/RESULT_LOOP_DIAL.md">The loop dial</a>, with the file rewriter and the reference check.</li>
     <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/sensenova-loop/RESULT_SENSENOVA_LOOP.md">SenseNova-Loop-9B against Qwen3.5-9B</a>, and its <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/sensenova-loop/lineage/SUMMARY.md">weight comparison</a>.</li>
     <li><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/inkling-mini/RESULT_INKLING_MINI.md">Inkling-2-Mini</a> and the <a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/inkling-mini/RESULT_Q27_LOW.md">matched Qwen3.8-27B run</a>.</li>

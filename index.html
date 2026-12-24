@@ -95,7 +95,7 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
     <a class="btn" href="#finding">Latest finding</a>
     <a class="btn" href="https://github.com/apollo-mg/Project-Apollo/tree/main/data/receipts">All receipts</a>
   </div>
-  <div class="counts"><span><b>44</b> models</span><span><b>146</b> measured configurations</span><span><b>27</b> developers</span><span>run on local GPUs</span></div>
+  <div class="counts"><span><b>45</b> models</span><span><b>158</b> measured configurations</span><span><b>27</b> developers</span><span>run on local GPUs</span></div>
 </header>
 
 <section aria-labelledby="what">
@@ -261,7 +261,8 @@ footer .help { background: var(--surface); border: 1px solid var(--rule); border
   <div class="finding">
     <p>Looped models run some of their layers more than once per token. Turning one model's loop count from 2 to 3 made it
       decline 14 more invented questions with answers no longer than before, but it knew fewer facts; neither looped model
-      we measured knows more than a comparable ordinary model.</p>
+      we measured knows more than a comparable ordinary model. NVIDIA's
+      Dory 2.0, trained for one to four loops, gained no facts from them either, and its extra loops made it decline fewer.</p>
     <p><a class="btn primary" href="looped-models.html">Read the write-up: looped models think more per weight</a></p>
   </div>
 </section>
