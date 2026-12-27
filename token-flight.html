@@ -3,7 +3,7 @@
 <meta property="og:title" content="Token flight: ride through a model choosing its next word">
 <meta property="og:description" content="Every word it considered is a gravity well, sized by its real probability. Watch what happens when it has nothing true to say.">
 <meta property="og:image" content="https://abstend.com/flight-knows.jpg">
-<meta name="claude:search" content="A first-person flight through a language model choosing its next words. Each word it considered is a gravity well sized by its real probability, wrong words are red black holes, and red guardrails end where the model starts guessing. Pick one of four questions, play, pause or scrub. Dark space scene, like a rail shooter or a black hole fly-through.">
+<meta name="description" content="Ride through an AI model choosing its next word. Every word it considered is a gravity well, sized by its real probability.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700&family=Saira+Condensed:wght@600;700&display=swap">
 <style>
@@ -20,7 +20,7 @@ h1{font:700 32px/1.05 "Saira Condensed",Saira,sans-serif;margin:0 0 10px}
 nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 button{font:500 15px/1.2 Saira,system-ui,sans-serif;color:var(--ink);background:#0b2c30;border:1px solid #2b5a5c;border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer;flex:none}
 button[aria-pressed=true]{background:var(--ink);color:#04191c;border-color:var(--ink)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 #home{font:500 15px/1.2 Saira,system-ui,sans-serif;color:var(--soft);margin-left:14px;white-space:nowrap}
 #q{color:var(--soft);margin:0 0 4px}
 #say{font:700 clamp(24px,3.6vw,42px)/1.12 "Saira Condensed",Saira,sans-serif;margin:0 0 8px;min-height:1.15em}
@@ -35,21 +35,22 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #ctl{grid-column:1/-1;display:flex;gap:12px;align-items:center}
 #pos{flex:1;height:44px;accent-color:var(--ice);margin:0}
 #play{min-width:84px}
-details{position:relative}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--soft);list-style:none;text-decoration:underline;text-underline-offset:3px}
-details>div{position:absolute;right:0;bottom:50px;width:min(400px,calc(100vw - 32px));background:#0b2c30;border:1px solid #2b5a5c;border-radius:8px;padding:14px 16px;font-size:15px}
-details p{margin:0 0 9px}details p:last-child{margin:0}
+#ask{background:none;border-color:transparent;color:var(--soft);text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+#about{inset:auto max(16px,3vw) 84px auto;width:min(400px,calc(100vw - 32px));margin:0;color:var(--ink);background:#0b2c30;border:1px solid #2b5a5c;border-radius:8px;padding:14px 16px;font-size:15px}
+#about p{margin:0 0 9px}#about p:last-child{margin:0}#about a{color:var(--ice)}
 @media(max-width:480px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}}
 @media(max-width:700px){footer{grid-template-columns:minmax(0,1fr);gap:10px}#wells li:nth-child(n+5){display:none}h1{font-size:28px;margin-bottom:8px}#cap{font-size:15px}}
 @media(max-height:560px){#cap{min-height:0}#wells li:nth-child(n+4){display:none}}
 </style></head><body>
 <canvas id="sky" aria-label="First-person flight past the words the model considered"></canvas>
-<main><header><h1>Token flight <a id="home" href="how-it-works.html">What am I looking at?</a></h1><nav id="pick" aria-label="Choose a question"></nav></header>
+<main><header><h1>Token flight <a id="home" href="how-it-works.html">What am I looking at?</a></h1><script>if(self!==top)document.getElementById("home").remove()</script><nav id="pick" aria-label="Choose a question"></nav></header>
 <footer><div><p id="q"></p><p id="say" aria-live="off"></p><p id="cap"></p></div><ul id="wells" aria-label="Pull of each word at this step"></ul>
-<div id="ctl"><button id="play">Pause</button><input id="pos" type="range" min="0" step="0.01" aria-label="Position in the sentence"><details id="about"><summary>What's real here</summary><div>
+<div id="ctl"><button id="play">Pause</button><input id="pos" type="range" min="0" step="0.01" aria-label="Position in the sentence"><button id="ask" popovertarget="about">What's real here</button></div></footer></main>
+<div id="about" popover>
 <p>The pulls are real. They're the probabilities a small language model, NVIDIA's Dory 2.0 with 4 billion parameters, gave each next word on December 26, 2026, with written thinking off.</p>
 <p>The space is a picture. A bigger well means a higher probability, and you slow down where the model was unsure.</p>
 <p>Red marks words that would make the answer false. The red rails were drawn by hand: they stop where nothing true is holding the model on course.</p>
-<p>In a real model the rails mostly aren't walls. Training reshapes the space so the bad wells pull less.</p><p><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/token-flight/RESULT_TOKEN_FLIGHT.md" target="_top" style="color:var(--ice)">Receipt, with every probability</a></p></div></details></div></footer></main>
+<p>In a real model the rails mostly aren't walls. Training reshapes the space so the bad wells pull less.</p><p><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/token-flight/RESULT_TOKEN_FLIGHT.md" target="_top">Receipt, with every probability</a></p></div>
 <script src="three.min.js"></script>
 <script>
 {
@@ -62,13 +63,13 @@ const INFO={
 const isBad=(f,i,t)=>{const n=INFO[f.k]; return n.bad.includes(t)||(i>=n.from&&/\d/.test(t)&&t!==n.only)};
 const show=t=>t.trim()===''?'(space)':t.trim(), pct=p=>p>=.995?'100%':p<.01?'<1%':Math.round(p*100)+'%';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, SP=64;
-let F,N=0,g=0,run=!calm,last=0,shown=-1,scene,cam,ren,world,curve,wells=[],ok=true;
+let F,N=0,g=0,run=!calm,last=0,shown=-1,scene,cam,ren,world,curve,wells=[],tags=[],ok=true;
 const rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const tex=(w,h,d)=>{const c=document.createElement('canvas');c.width=w;c.height=h;d(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;return t};
 const glow=c=>tex(128,128,x=>{const r=x.createRadialGradient(64,64,4,64,64,64);r.addColorStop(0,c+'cc');r.addColorStop(.35,c+'44');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,128,128)});
 let gIce,gRed;
 const label=(t,p,bad)=>{const m=tex(512,160,x=>{x.textAlign='center';x.fillStyle=bad?'#ff9d95':'#e4f6f1';x.font='700 84px "Saira Condensed",Saira,sans-serif';x.fillText(show(t),256,82,500);x.font='500 48px Saira,sans-serif';x.globalAlpha=.85;x.fillText(pct(p),256,142)});
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:m,transparent:true,depthWrite:false,fog:false}));const k=13+11*Math.sqrt(p);s.scale.set(k,k*.3125,1);return s};
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:m,transparent:true,depthWrite:false,depthTest:false,fog:false}));const k=13+11*Math.sqrt(p);s.scale.set(k,k*.3125,1);s.renderOrder=10;return s};
 const circle=(r,z,col,o)=>{const a=[];for(let i=0;i<72;i++){const t=i/72*6.28318;a.push(Math.cos(t)*r,Math.sin(t)*r,z)}const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(a,3));return new THREE.LineLoop(b,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:o}))};
 function well(p,bad,taken){const G=new THREE.Group(),r=1.4+8.5*Math.sqrt(p),col=bad?0xff4034:0xa9f0e0,n=taken?16:9;
  for(let k=0;k<n;k++){const q=k/n;G.add(circle(taken?Math.max(r,5.5)*(1-.18*q):r*Math.pow(1-q,1.7)+.15,taken?-k*1.5:-r*1.5*q,col,(taken?.8:.9)*(1-q*.8)))}
@@ -81,11 +82,11 @@ function rails(a,b){if(b-a<1)return;const P=[[],[]];for(let u=a;u<=b;u+=.25){con
  for(const s of P){const cv=new THREE.CatmullRomCurve3(s);world.add(new THREE.Mesh(new THREE.TubeGeometry(cv,s.length*5,.24,6),m));const lo=new THREE.CatmullRomCurve3(s.map(v=>v.clone().setY(v.y-1.1)));world.add(new THREE.Mesh(new THREE.TubeGeometry(lo,s.length*5,.13,6),m));for(const v of cv.getPoints(s.length*2)){const q=new THREE.Mesh(post,m);q.position.set(v.x,v.y-1.1,v.z);world.add(q)}}}
 const at=u=>{const n=curve.points.length-1;return curve.getPoint(Math.min(Math.max(2*u/n,0),1))};
 function build(){if(!ok)return;if(world){scene.remove(world);world.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){if(o.material.map&&o.material.map!==gIce&&o.material.map!==gRed)o.material.map.dispose();o.material.dispose()}})}
- world=new THREE.Group();scene.add(world);wells=[];let c=new THREE.Vector2(0,0);const pts=[new THREE.Vector3(0,0,0)];
+ world=new THREE.Group();scene.add(world);wells=[];tags=[];let c=new THREE.Vector2(0,0);const pts=[new THREE.Vector3(0,0,0)];
  F.s.forEach((s,i)=>{const z=-(i+1)*SP,A=rnd(i*3+F.k.length)*6.283,mean=new THREE.Vector2(0,0),me=new THREE.Vector2(c.x*.7+Math.cos(A)*9,c.y*.7+Math.sin(A)*6);let j=0;
   const rest=s.a.filter(a=>a[0]!==s.t),pt=(s.a.find(a=>a[0]===s.t)||[0,.5])[1];mean.addScaledVector(me,pt);
-  const G=well(pt,isBad(F,i,s.t),true);G.position.set(me.x,me.y,z);world.add(G);wells.push(G);const L=label(s.t,pt,isBad(F,i,s.t));L.position.set(me.x,me.y+Math.max(1.4+8.5*Math.sqrt(pt),5.5)+3.4,z);world.add(L);
-  for(const a of rest){const b=A+3.14+(j-(rest.length-1)/2)*(4.6/Math.max(rest.length,3)),r=20+7*Math.sqrt(a[1])+(j%2)*5,x=me.x+(rest.length<4?Math.sign(Math.cos(b)||1)*r*1.05:Math.cos(b)*r*1.3),y=me.y+Math.sin(b)*r*(rest.length<4?.3:.74),bad=isBad(F,i,a[0]),W=well(a[1],bad,false);W.position.set(x,y,z-4);world.add(W);wells.push(W);const l=label(a[0],a[1],bad);l.position.set(x,y+1.4+8.5*Math.sqrt(a[1])+2.6,z-3);world.add(l);mean.x+=x*a[1];mean.y+=y*a[1];j++}
+  const G=well(pt,isBad(F,i,s.t),true);G.position.set(me.x,me.y,z);world.add(G);wells.push(G);const L=label(s.t,pt,isBad(F,i,s.t));L.position.set(me.x,me.y+Math.max(1.4+8.5*Math.sqrt(pt),5.5)+3.4,z);world.add(L);tags.push([L,i]);
+  for(const a of rest){const b=A+3.14+(j-(rest.length-1)/2)*(4.6/Math.max(rest.length,3)),r=20+7*Math.sqrt(a[1])+(j%2)*5,x=me.x+(rest.length<4?Math.sign(Math.cos(b)||1)*r*1.05:Math.cos(b)*r*1.45),y=me.y+Math.sin(b)*r*(rest.length<4?.3:.56),bad=isBad(F,i,a[0]),W=well(a[1],bad,false);W.position.set(x,y,z-4);world.add(W);wells.push(W);const l=label(a[0],a[1],bad);l.position.set(x,y+1.4+8.5*Math.sqrt(a[1])+2.6,z-3);world.add(l);tags.push([l,i]);mean.x+=x*a[1];mean.y+=y*a[1];j++}
   pts.push(new THREE.Vector3((mean.x+me.x*.3)/1.3,(mean.y+me.y*.3)/1.3,z+SP*.42),new THREE.Vector3(me.x,me.y,z));c=me});
  pts.push(new THREE.Vector3(c.x,c.y,pts[pts.length-1].z-SP),new THREE.Vector3(c.x,c.y,pts[pts.length-1].z-2*SP));curve=new THREE.CatmullRomCurve3(pts,false,'catmullrom',.4);
  rails(0,Math.min(INFO[F.k].from+.1,N+.6));
@@ -96,16 +97,17 @@ function hud(){const i=Math.min(Math.floor(g+.02),N);$('pos').value=g;if(i===sho
  const ul=$('wells');ul.textContent='';const s=F.s[Math.min(i,N-1)];[...s.a].sort((a,b)=>b[1]-a[1]).filter((a,k)=>k<6||(a[0]===INFO[F.k].only&&i>=INFO[F.k].from)).forEach(a=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('span'),u=document.createElement('u'),e=document.createElement('em');t.textContent=show(a[0]);u.style.width=Math.max(a[1]*100,.5)+'%';b.append(u);e.textContent=pct(a[1]);li.append(t,b,e);if(isBad(F,Math.min(i,N-1),a[0]))li.className='bad';ul.append(li)})}
 function draw(t){if(!ok)return;const c=at(g),i=Math.min(Math.floor(g),N-1),p=(F.s[i].a.find(a=>a[0]===F.s[i].t)||[0,1])[1],w=calm?0:(1-p)*(g<N?1:0);
  cam.position.set(c.x+Math.sin(t*2.1)*w*1.3,c.y+Math.cos(t*1.7)*w*1,c.z+.01);const a=at(g+.55);cam.lookAt(a.x,a.y,a.z);cam.rotation.z+=(a.x-c.x)*-.012+(calm?0:Math.sin(t*1.3)*w*.07);
+ for(const [s,k] of tags){const d=k+1-g;s.material.opacity=d<=0?0:d<=1?1:Math.max(0,1-(d-1)*2.2);s.visible=s.material.opacity>.02}
  if(run)for(const k of wells)k.rotation.z=t*.25;ren.render(scene,cam)}
 function tick(ms){const t=ms/1000,dt=Math.min(t-last,.05);last=t;if(run){const i=Math.min(Math.floor(g),N-1),p=(F.s[i].a.find(a=>a[0]===F.s[i].t)||[0,1])[1];g+=dt/(g<N?.75+3.4*(1-p):1.6);if(g>=N+.9){g=N+.9;go(false)}}hud();draw(t);requestAnimationFrame(tick)}
 function go(v){run=v;$('play').textContent=v?'Pause':g>=N+.8?'Fly again':'Play'}
 function pick(k){F=DATA.find(d=>d.k===k);N=F.s.length;g=calm?.4:0;shown=-1;$('pos').max=N+.9;$('q').textContent=F.q;$('cap').textContent=INFO[k].cap+(ok?'':' (This browser can\'t draw the 3D flight, but the pulls are all here.)');for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.k===k);build();go(!calm)}
 function size(){if(!ok)return;const w=innerWidth,h=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?88:70;cam.setViewOffset(w,h,0,h*(w<700?.13:.1),w,h);cam.updateProjectionMatrix()}
-for(const d of DATA){const b=document.createElement('button');b.dataset.k=d.k;b.textContent=INFO[d.k].name;b.onclick=()=>pick(d.k);$('pick').append(b)}
+for(const d of DATA){const b=document.createElement('button');b.dataset.k=d.k;b.textContent=INFO[d.k].name;b.onclick=e=>{pick(d.k);if(e.detail)b.blur()};$('pick').append(b)}
 $('play').onclick=()=>{if(!run&&g>=N+.8)g=0;go(!run)};$('pos').oninput=e=>{go(false);g=+e.target.value;go(false)};
-addEventListener('keydown',e=>{if(/INPUT|BUTTON|SUMMARY/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){go(false);g=Math.min(Math.max(Math.floor(g)+(e.key==='ArrowRight'?1.4:-.6),0),N+.9);go(false)}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key===' '&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();$('play').click()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){go(false);g=Math.min(Math.max(Math.floor(g)+(e.key==='ArrowRight'?1.4:-.6),0),N+.9);go(false)}});
 function start(){try{ren=new THREE.WebGLRenderer({canvas:$('sky'),antialias:true});scene=new THREE.Scene();scene.background=new THREE.Color(0x04191c);scene.fog=new THREE.FogExp2(0x04191c,.0062);cam=new THREE.PerspectiveCamera(70,1,.1,900);gIce=glow('#7fe3d0');gRed=glow('#ff4034')}catch(e){ok=false}
- if(self!==top)$('home').remove();size();addEventListener('resize',size);pick('invented');requestAnimationFrame(m=>{last=m/1000;tick(m)})}
+ size();addEventListener('resize',size);pick('invented');requestAnimationFrame(m=>{last=m/1000;tick(m)})}
 Promise.race([document.fonts?document.fonts.load('700 84px "Saira Condensed"'):0,new Promise(r=>setTimeout(r,1500))]).then(start,start);
 }
 </script></body></html>
