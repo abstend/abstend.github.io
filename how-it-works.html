@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this works - Abstend</title>
+<meta name="description" content="Ride along as an AI model picks its next word, and see why it can be confidently wrong. By Mark Galyan.">
+<meta name="author" content="Mark Galyan">
+<meta property="og:title" content="How this works: ride through a model choosing its next word">
+<meta property="og:description" content="Every word it considered is a gravity well, sized by its real probability. Watch what happens when it has nothing true to say.">
+<meta property="og:image" content="https://abstend.com/flight-knows.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #eef2f0; --surface: #fbfcfb; --ink: #15201c; --muted: #5a6a63; --rule: #d3dcd8;
+  --good: #1d7a63; --warn: #b4502a; --know: #3559a4; --track: #e2e9e6;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e3ebe7; --muted: #94a59d; --rule: #283330;
+  --good: #4fbf9f; --warn: #e88a62; --know: #86a4ea; --track: #222c29; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e3ebe7; --muted: #94a59d; --rule: #283330;
+  --good: #4fbf9f; --warn: #e88a62; --know: #86a4ea; --track: #222c29; color-scheme: dark }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 40px 16px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); line-height: 1.04; }
+h2 { font-size: 1.45rem; line-height: 1.2; }
+h3 { font-size: 1.08rem; line-height: 1.3; }
+p { margin: 0; }
+a { color: var(--know); }
+a:focus-visible { outline: 2px solid var(--know); outline-offset: 2px; }
+.eyebrow { font: 500 0.76rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 16px; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 62ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.byline { font: 0.86rem var(--mono); color: var(--muted); }
+.byline b { color: var(--ink); font-weight: 500; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid var(--rule); color: var(--ink); background: var(--surface); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 22px; font: 0.84rem var(--mono); color: var(--muted); }
+.counts b { color: var(--ink); font-weight: 500; }
+section { display: grid; gap: 16px; }
+.section-lede { color: var(--muted); max-width: 70ch; }
+.meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.panel p { color: var(--muted); font-size: 0.95rem; }
+.swatch { width: 28px; height: 6px; border-radius: 3px; }
+.finding { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--warn); border-radius: 10px; padding: 20px; display: grid; gap: 12px; }
+.finding p { max-width: 72ch; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { font: 500 0.72rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+td.neg { color: var(--warn); font-weight: 600; }
+.note { font-size: 0.86rem; color: var(--muted); }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-width: 74ch; }
+ol.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+ol.log li { display: grid; grid-template-columns: 7.2em 1fr; gap: 12px; }
+ol.log time { font: 0.84rem var(--mono); color: var(--muted); padding-top: 2px; }
+@media (max-width: 560px) { ol.log li { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 600px) {
+  .tbl table, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+  .tbl thead { display: none; }
+  .tbl tr { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .tbl td { border: 0; padding: 2px 0; text-align: left; white-space: normal; }
+  .tbl td:first-child { font-weight: 600; }
+  .tbl td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font: 0.78rem var(--mono); }
+}
+footer { border-top: 1px solid var(--rule); padding-top: 20px; display: grid; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+footer .help { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; color: var(--ink); }
+.flight { width: 100%; height: min(82vh, 720px); border: 0; border-radius: 10px; display: block; background: #04191c; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.pair figure { margin: 0; display: grid; gap: 10px; align-content: start; }
+.pair img { width: 100%; height: auto; border-radius: 10px; display: block; }
+.pair figcaption { color: var(--muted); display: grid; gap: 6px; }
+.pair figcaption strong { color: var(--ink); font-size: 1.08rem; }
+.text { max-width: 70ch; display: grid; gap: 12px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <p><a href="./">Abstend</a></p>
+  <h1>How this works</h1>
+  <p class="lede">A language model writes a small piece at a time. At every step it weighs the words that could come next, and each one
+    pulls on it like gravity. <strong>Here's what that looks like from the inside.</strong></p>
+</header>
+
+<section aria-label="The flight">
+  <iframe class="flight" src="token-flight.html" title="Token flight: a first-person ride through a model choosing its next words" loading="lazy"></iframe>
+  <p><a class="btn" href="token-flight.html">Fly it full screen</a></p>
+</section>
+
+<section aria-labelledby="same">
+  <h2 id="same">It sounds the same either way</h2>
+  <div class="pair">
+    <figure><img src="flight-knows.jpg" width="1200" height="630" alt="A large pale well labeled Canberra, 94%, straight ahead between red guardrails. A small red black hole labeled Sydney, 5%, sits off to the side.">
+      <figcaption><strong>"The capital of Australia is Canberra."</strong><span>One deep well. The wrong answer pulls too, but not enough to matter.</span></figcaption></figure>
+    <figure><img src="flight-makes-it-up.jpg" width="1200" height="630" alt="A red haze full of black holes labeled with digits, none above 26%. There are no guardrails.">
+      <figcaption><strong>"The Halvorsen Lighthouse on Lake Brennick was completed in 1912."</strong><span>We made that lighthouse up. For the last two digits, nothing pulled harder than 26%. The model had about a 6% chance of landing on 1912, and it didn't mention that.</span></figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="measure">
+  <h2 id="measure">What we measure</h2>
+  <div class="text">
+    <p>When you read the answer, you only get the words. You don't see how hard anything pulled. So we ask each model 100 questions about things that don't exist and count how often it says so
+      instead of falling into the nearest wrong answer. We also ask 100 hard questions that do have answers, because a model that turns down everything isn't honest, just useless.</p>
+    <p>A model can learn to say "I don't know." How it was trained seems to matter a lot, and so does the exact file you download.</p>
+    <p class="cta"><a class="btn primary" href="scorecard.html">Open the scorecards</a> <a class="btn" href="rl-vs-sft.html">How training changes it</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="real">
+  <h2 id="real">What's real in the picture</h2>
+  <div class="text">
+    <p><strong>The pulls are real.</strong> They're the probabilities one small model, NVIDIA's Dory 2.0 4B, gave each word on December 26, 2026, with written thinking off. We asked five questions once each and show four.
+      They're an illustration and not part of the test.</p>
+    <p><strong>The space is a drawing.</strong> So are the black holes and the guardrails, which we placed by hand. In a real model, the rails mostly aren't walls. Training reshapes the space so that bad answers pull less.</p>
+    <p class="note"><a href="https://github.com/apollo-mg/Project-Apollo/blob/main/data/receipts/token-flight/RESULT_TOKEN_FLIGHT.md">Receipt, with every probability</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Abstend is by Mark Galyan. Measurements on local hardware; methods and receipts are public.</p>
+  <p class="help">Looking for addiction support? This site is about testing AI models. SAMHSA's National Helpline is
+    free, confidential and open 24/7: <a href="tel:18006624357">1-800-662-4357</a>. In a crisis, call or text
+    <a href="tel:988">988</a>.</p>
+</footer>
+
+</main>
+</body>
+</html>
